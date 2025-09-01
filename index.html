@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Métodos em Java - POO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pastel: {
+                blue: "#E6F3FF",
+                purple: "#F0E6FF",
+                pink: "#FFE6F3",
+                green: "#E6FFE6",
+                yellow: "#FFF9E6",
+                orange: "#FFE6D9",
+                gray: "#F5F7FA",
+              },
+              accent: {
+                blue: "#4A90E2",
+                purple: "#8B5CF6",
+                pink: "#EC4899",
+                green: "#10B981",
+                yellow: "#F59E0B",
+                orange: "#F97316",
+              },
+            },
+            animation: {
+              "fade-in": "fadeIn 0.6s ease-in-out",
+              "slide-up": "slideUp 0.5s ease-out",
+              "bounce-gentle": "bounceGentle 2s infinite",
+              "pulse-soft": "pulseSoft 2s infinite",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              slideUp: {
+                "0%": { transform: "translateY(100px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+              bounceGentle: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              pulseSoft: {
+                "0%, 100%": { opacity: "1" },
+                "50%": { opacity: "0.7" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body
+    class="bg-gradient-to-br from-pastel-blue via-pastel-purple to-pastel-pink min-h-screen"
+  >
+    <!-- Header -->
+    <header
+      class="bg-white/80 backdrop-blur-lg border-b border-white/20 sticky top-0 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-12 h-12 bg-gradient-to-r from-accent-blue to-accent-purple rounded-xl flex items-center justify-center"
+            >
+              <span class="text-white text-xl font-bold">☕</span>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold text-gray-800">Métodos em Java</h1>
+              <p class="text-sm text-gray-600">
+                Programação Orientada a Objetos
+              </p>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center space-x-4">
+            <span class="text-sm text-gray-600">2º Ano Técnico</span>
+            <div
+              class="w-2 h-2 bg-accent-green rounded-full animate-pulse-soft"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white/60 backdrop-blur-md border-b border-white/20">
+      <div class="max-w-7xl mx-auto px-6 py-3">
+        <div class="flex flex-wrap gap-2 justify-center">
+          <button
+            onclick="showSlide(0)"
+            class="nav-btn active px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            🎯 Introdução
+          </button>
+          <button
+            onclick="showSlide(1)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            🔧 Tipos de Métodos
+          </button>
+          <button
+            onclick="showSlide(2)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            🎯 Palavra this
+          </button>
+          <button
+            onclick="showSlide(3)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            🔄 Sobrecarga
+          </button>
+          <button
+            onclick="showSlide(4)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            🧮 Calculadora
+          </button>
+          <button
+            onclick="showSlide(5)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            🛠️ Utilitários
+          </button>
+          <button
+            onclick="showSlide(6)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            💪 Exercícios
+          </button>
+          <button
+            onclick="showSlide(7)"
+            class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          >
+            📖 Material
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+      <!-- Slide 1: Introdução -->
+      <div class="slide active animate-fade-in">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              📚 Introdução aos Métodos
+            </h2>
+            <p class="text-lg text-gray-600">
+              Fundamentos essenciais da Programação Orientada a Objetos
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div
+              class="bg-pastel-green/50 rounded-2xl p-6 border border-accent-green/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-green rounded-lg flex items-center justify-center text-white mr-3"
+                  >?</span
+                >
+                O que são Métodos?
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Métodos são <strong>blocos de código reutilizáveis</strong> que
+                executam tarefas específicas, fundamentais na POO.
+              </p>
+              <div class="space-y-2">
+                <div class="flex items-center text-sm text-gray-600">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  🔄 Reutilização de código
+                </div>
+                <div class="flex items-center text-sm text-gray-600">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  📦 Organização e modularidade
+                </div>
+                <div class="flex items-center text-sm text-gray-600">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  🛡️ Encapsulamento de funcionalidades
+                </div>
+                <div class="flex items-center text-sm text-gray-600">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  🧪 Facilidade de teste e manutenção
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                  >⚡</span
+                >
+                Estrutura Básica
+              </h3>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">[modificador]</span>
+                  <span class="text-accent-purple">[static]</span>
+                  <span class="text-accent-green">tipoRetorno</span>
+                  <span class="text-accent-yellow">nomeMetodo</span
+                  ><span class="text-gray-300">(parametros) {</span><br />
+                  <span class="ml-4 text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// corpo do método</span
+                  ><br />
+                  <span class="ml-4 text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                  >
+                  <span class="text-gray-300">valor;</span><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Tipos de Métodos -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              🔧 Tipos de Métodos
+            </h2>
+            <p class="text-lg text-gray-600">
+              Compreendendo métodos de instância vs estáticos
+            </p>
+          </div>
+
+          <!-- Comparison Table -->
+          <div
+            class="bg-white/80 rounded-2xl overflow-hidden shadow-lg border border-white/30 mb-8"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead
+                  class="bg-gradient-to-r from-accent-blue to-accent-purple text-white"
+                >
+                  <tr>
+                    <th class="px-6 py-4 text-left font-semibold">Tipo</th>
+                    <th class="px-6 py-4 text-left font-semibold">
+                      Características
+                    </th>
+                    <th class="px-6 py-4 text-left font-semibold">
+                      Como Chamar
+                    </th>
+                    <th class="px-6 py-4 text-left font-semibold">Exemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-gray-100">
+                    <td class="px-6 py-4 font-medium text-accent-blue">
+                      Métodos de Instância
+                    </td>
+                    <td class="px-6 py-4 text-gray-700">
+                      Acessam estado do objeto
+                    </td>
+                    <td
+                      class="px-6 py-4 font-mono text-sm bg-pastel-blue/30 rounded"
+                    >
+                      objeto.metodo()
+                    </td>
+                    <td class="px-6 py-4 font-mono text-sm">
+                      pessoa.getNome()
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-medium text-accent-purple">
+                      Métodos Estáticos
+                    </td>
+                    <td class="px-6 py-4 text-gray-700">
+                      Independentes do estado
+                    </td>
+                    <td
+                      class="px-6 py-4 font-mono text-sm bg-pastel-purple/30 rounded"
+                    >
+                      Classe.metodo()
+                    </td>
+                    <td class="px-6 py-4 font-mono text-sm">Math.sqrt(16)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Métodos de Instância -->
+            <div
+              class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                  >👤</span
+                >
+                Métodos de Instância
+              </h3>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto mb-4"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public class</span>
+                  <span class="text-accent-yellow">Pessoa</span>
+                  <span class="text-gray-300">{</span><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private String nome;</span
+                  ><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private int idade;</span
+                  ><br /><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// Método de instância</span
+                  ><br />
+                  <span class="text-accent-blue"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;public String</span
+                  >
+                  <span class="text-accent-yellow">apresentar</span
+                  ><span class="text-gray-300">() {</span><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                  >
+                  <span class="text-gray-300">"Olá, eu sou " +</span>
+                  <span class="text-accent-green">nome</span
+                  ><span class="text-gray-300">;</span><br />
+                  <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+              <div
+                class="bg-pastel-green/30 rounded-lg p-3 text-sm text-gray-700"
+              >
+                <strong>💡 Uso:</strong> Quando precisar acessar ou modificar o
+                estado do objeto
+              </div>
+            </div>
+
+            <!-- Métodos Estáticos -->
+            <div
+              class="bg-pastel-purple/50 rounded-2xl p-6 border border-accent-purple/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-purple rounded-lg flex items-center justify-center text-white mr-3"
+                  >⚡</span
+                >
+                Métodos Estáticos
+              </h3>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto mb-4"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public class</span>
+                  <span class="text-accent-yellow">Matematica</span>
+                  <span class="text-gray-300">{</span><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// Método estático</span
+                  ><br />
+                  <span class="text-accent-blue"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;public static double</span
+                  >
+                  <span class="text-accent-yellow">calcularArea</span
+                  ><span class="text-gray-300">(double raio) {</span><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                  >
+                  <span class="text-accent-green">Math.PI</span>
+                  <span class="text-gray-300">* raio * raio;</span><br />
+                  <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+              <div
+                class="bg-pastel-yellow/30 rounded-lg p-3 text-sm text-gray-700"
+              >
+                <strong>💡 Uso:</strong> Para utilitários, constantes ou funções
+                independentes
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Palavra this -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              🎯 A Palavra-chave this
+            </h2>
+            <p class="text-lg text-gray-600">
+              Referência ao objeto atual e seus usos práticos
+            </p>
+          </div>
+
+          <!-- Concept Overview -->
+          <div
+            class="bg-gradient-to-r from-pastel-pink/50 to-pastel-purple/50 rounded-2xl p-6 border border-accent-pink/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-pink rounded-lg flex items-center justify-center text-white mr-3"
+                >💡</span
+              >
+              O que é o 'this'?
+            </h3>
+            <p class="text-gray-700 mb-4">
+              A palavra-chave
+              <span class="bg-accent-pink/20 px-2 py-1 rounded font-mono"
+                >this</span
+              >
+              é uma referência ao objeto atual. Ela tem três usos principais:
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div
+                  class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center text-white mx-auto mb-2"
+                >
+                  1
+                </div>
+                <h4 class="font-semibold text-gray-800">Disambiguação</h4>
+                <p class="text-sm text-gray-600">
+                  Distinguir atributos de parâmetros
+                </p>
+              </div>
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div
+                  class="w-12 h-12 bg-accent-purple rounded-full flex items-center justify-center text-white mx-auto mb-2"
+                >
+                  2
+                </div>
+                <h4 class="font-semibold text-gray-800">Construtores</h4>
+                <p class="text-sm text-gray-600">Chamar outros construtores</p>
+              </div>
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div
+                  class="w-12 h-12 bg-accent-green rounded-full flex items-center justify-center text-white mx-auto mb-2"
+                >
+                  3
+                </div>
+                <h4 class="font-semibold text-gray-800">Referência</h4>
+                <p class="text-sm text-gray-600">Passar o objeto atual</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-8">
+            <!-- Uso 1: Disambiguação -->
+            <div
+              class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                  >1</span
+                >
+                Disambiguação de Atributos
+              </h3>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public class</span>
+                  <span class="text-accent-yellow">Pessoa</span>
+                  <span class="text-gray-300">{</span><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private String nome;</span
+                  ><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private int idade;</span
+                  ><br /><br />
+                  <span class="text-accent-blue"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;public</span
+                  >
+                  <span class="text-accent-yellow">Pessoa</span
+                  ><span class="text-gray-300">(String nome, int idade) {</span
+                  ><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                  ><span class="text-gray-300">.nome = nome;</span>
+                  <span class="text-gray-400">// this.nome = atributo</span
+                  ><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                  ><span class="text-gray-300">.idade = idade;</span>
+                  <span class="text-gray-400">// idade = parâmetro</span><br />
+                  <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Uso 2: Chamada de Construtores -->
+            <div
+              class="bg-pastel-purple/50 rounded-2xl p-6 border border-accent-purple/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-purple rounded-lg flex items-center justify-center text-white mr-3"
+                  >2</span
+                >
+                Chamada de Construtores
+              </h3>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-gray-400">// Construtor principal</span
+                  ><br />
+                  <span class="text-accent-blue">public</span>
+                  <span class="text-accent-yellow">Pessoa</span
+                  ><span class="text-gray-300"
+                    >(String nome, int idade, String email) {</span
+                  ><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                  ><span class="text-gray-300">.nome = nome;</span><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                  ><span class="text-gray-300">.idade = idade;</span><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                  ><span class="text-gray-300">.email = email;</span><br />
+                  <span class="text-gray-300">}</span><br /><br />
+                  <span class="text-gray-400"
+                    >// Construtor que chama o principal</span
+                  ><br />
+                  <span class="text-accent-blue">public</span>
+                  <span class="text-accent-yellow">Pessoa</span
+                  ><span class="text-gray-300">(String nome, int idade) {</span
+                  ><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                  ><span class="text-gray-300"
+                    >(nome, idade, "não informado");</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Uso 3: Referência ao Objeto -->
+            <div
+              class="bg-pastel-green/50 rounded-2xl p-6 border border-accent-green/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-green rounded-lg flex items-center justify-center text-white mr-3"
+                  >3</span
+                >
+                Referência ao Objeto Atual
+              </h3>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public</span>
+                  <span class="text-accent-yellow">Pessoa</span>
+                  <span class="text-accent-blue">compararCom</span
+                  ><span class="text-gray-300">(Pessoa outra) {</span><br />
+                  <span class="text-accent-blue"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;if</span
+                  >
+                  <span class="text-gray-300">(</span
+                  ><span class="text-accent-pink">this</span
+                  ><span class="text-gray-300">.nome.equals(outra.nome)) {</span
+                  ><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return
+                    this</span
+                  ><span class="text-gray-300">;</span>
+                  <span class="text-gray-400">// Retorna o próprio objeto</span
+                  ><br />
+                  <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                  ><br />
+                  <span class="text-accent-pink"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                  >
+                  <span class="text-gray-300">outra;</span><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Sobrecarga -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              🔄 Sobrecarga de Métodos
+            </h2>
+            <p class="text-lg text-gray-600">
+              Múltiplos métodos, mesmo nome, parâmetros diferentes
+            </p>
+          </div>
+
+          <!-- Concept Overview -->
+          <div
+            class="bg-gradient-to-r from-pastel-orange/50 to-pastel-pink/50 rounded-2xl p-6 border border-accent-orange/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-orange rounded-lg flex items-center justify-center text-white mr-3"
+                >💡</span
+              >
+              O que é Sobrecarga?
+            </h3>
+            <p class="text-gray-700">
+              Sobrecarga permite ter
+              <strong>múltiplos métodos com o mesmo nome</strong>, mas com
+              <strong>parâmetros diferentes</strong>.
+            </p>
+          </div>
+
+          <!-- Rules Table -->
+          <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div
+              class="bg-pastel-green/50 rounded-2xl p-6 border border-accent-green/20"
+            >
+              <h3
+                class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-6 h-6 bg-accent-green rounded-full flex items-center justify-center text-white text-sm mr-3"
+                  >✓</span
+                >
+                O que CONSIDERA
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Número de parâmetros
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Tipo dos parâmetros
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Ordem dos parâmetros
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-pastel-pink/50 rounded-2xl p-6 border border-accent-pink/20"
+            >
+              <h3
+                class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-6 h-6 bg-accent-pink rounded-full flex items-center justify-center text-white text-sm mr-3"
+                  >✗</span
+                >
+                O que NÃO CONSIDERA
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-pink rounded-full mr-3"></span>
+                  Tipo de retorno
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-pink rounded-full mr-3"></span>
+                  Nome dos parâmetros
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-pink rounded-full mr-3"></span>
+                  Modificadores de acesso
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example -->
+          <div
+            class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                >📝</span
+              >
+              Exemplo Prático: Classe Calculadora
+            </h3>
+            <div
+              class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto"
+            >
+              <div class="leading-relaxed">
+                <span class="text-accent-blue">public class</span>
+                <span class="text-accent-yellow">Calculadora</span>
+                <span class="text-gray-300">{</span><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Somar dois inteiros</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public int</span
+                >
+                <span class="text-accent-yellow">somar</span
+                ><span class="text-gray-300">(int a, int b) {</span><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">a + b;</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Somar três inteiros</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public int</span
+                >
+                <span class="text-accent-yellow">somar</span
+                ><span class="text-gray-300">(int a, int b, int c) {</span
+                ><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">a + b + c;</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Somar dois doubles</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public double</span
+                >
+                <span class="text-accent-yellow">somar</span
+                ><span class="text-gray-300">(double a, double b) {</span><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">a + b;</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br />
+                <span class="text-gray-300">}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Demo -->
+          <div
+            class="bg-gradient-to-r from-pastel-purple/50 to-pastel-blue/50 rounded-2xl p-6 border border-accent-purple/20"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-purple rounded-lg flex items-center justify-center text-white mr-3"
+                >🎮</span
+              >
+              Teste a Sobrecarga
+            </h3>
+            <div class="flex flex-wrap gap-3 mb-4">
+              <button
+                onclick="testarSobrecarga('int')"
+                class="bg-accent-blue text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                🔢 Somar Inteiros
+              </button>
+              <button
+                onclick="testarSobrecarga('double')"
+                class="bg-accent-purple text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                💫 Somar Decimais
+              </button>
+              <button
+                onclick="testarSobrecarga('tres')"
+                class="bg-accent-green text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                🎯 Somar Três Números
+              </button>
+              <button
+                onclick="testarSobrecarga('array')"
+                class="bg-accent-orange text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                📊 Somar Array
+              </button>
+            </div>
+            <div
+              id="sobrecarga-output"
+              class="bg-gray-900 rounded-xl p-4 text-gray-100 font-mono text-sm min-h-[100px] flex items-center"
+            >
+              Escolha um tipo de soma para testar...
+            </div>
+          </div>
+
+          <!-- Benefits -->
+          <div
+            class="mt-8 bg-pastel-yellow/50 rounded-2xl p-6 border border-accent-yellow/20"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-yellow rounded-lg flex items-center justify-center text-white mr-3"
+                >💡</span
+              >
+              Vantagens da Sobrecarga
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-center text-gray-700">
+                <span class="w-2 h-2 bg-accent-yellow rounded-full mr-3"></span>
+                Interface mais intuitiva e flexível
+              </div>
+              <div class="flex items-center text-gray-700">
+                <span class="w-2 h-2 bg-accent-yellow rounded-full mr-3"></span>
+                Mesmo nome para operações similares
+              </div>
+              <div class="flex items-center text-gray-700">
+                <span class="w-2 h-2 bg-accent-yellow rounded-full mr-3"></span>
+                Facilita o uso da classe
+              </div>
+              <div class="flex items-center text-gray-700">
+                <span class="w-2 h-2 bg-accent-yellow rounded-full mr-3"></span>
+                Código mais limpo e legível
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Calculadora Completa -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              🧮 Classe Calculadora Completa
+            </h2>
+            <p class="text-lg text-gray-600">
+              Implementação prática com sobrecarga e métodos estáticos
+            </p>
+          </div>
+
+          <!-- Implementation -->
+          <div
+            class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                >💻</span
+              >
+              Implementação Completa
+            </h3>
+            <div
+              class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto max-h-96 overflow-y-auto"
+            >
+              <div class="leading-relaxed">
+                <span class="text-accent-blue">public class</span>
+                <span class="text-accent-yellow">Calculadora</span>
+                <span class="text-gray-300">{</span><br />
+                <span class="text-accent-green"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;private double ultimoResultado;</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Construtor</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public</span
+                >
+                <span class="text-accent-yellow">Calculadora</span
+                ><span class="text-gray-300">() {</span><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this</span
+                ><span class="text-gray-300">.ultimoResultado = 0.0;</span
+                ><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Sobrecarga para somar</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public double</span
+                >
+                <span class="text-accent-yellow">somar</span
+                ><span class="text-gray-300">(double a, double b) {</span><br />
+                <span class="text-gray-300"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ultimoResultado
+                  = a + b;</span
+                ><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">ultimoResultado;</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public double</span
+                >
+                <span class="text-accent-yellow">somar</span
+                ><span class="text-gray-300"
+                  >(double a, double b, double c) {</span
+                ><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return
+                  this</span
+                ><span class="text-gray-300">.somar(</span
+                ><span class="text-accent-pink">this</span
+                ><span class="text-gray-300">.somar(a, b), c);</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Método estático</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public static double</span
+                >
+                <span class="text-accent-yellow">calcularPorcentagem</span
+                ><span class="text-gray-300"
+                  >(double valor, double porcentagem) {</span
+                ><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">(valor * porcentagem) / 100;</span
+                ><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br />
+                <span class="text-gray-300">}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Calculator -->
+          <div
+            class="bg-gradient-to-r from-pastel-green/50 to-pastel-yellow/50 rounded-2xl p-6 border border-accent-green/20"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-green rounded-lg flex items-center justify-center text-white mr-3"
+                >🎮</span
+              >
+              Calculadora Interativa
+            </h3>
+
+            <!-- Calculator Display -->
+            <div class="bg-gray-900 rounded-xl p-4 mb-4">
+              <div
+                id="calc-display"
+                class="text-right text-2xl font-mono text-green-400 min-h-[40px] flex items-center justify-end"
+              >
+                0
+              </div>
+            </div>
+
+            <!-- Calculator Buttons -->
+            <div class="grid grid-cols-4 gap-3 mb-4">
+              <button
+                onclick="calcularOperacao('limpar')"
+                class="bg-accent-pink text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                C
+              </button>
+              <button
+                onclick="calcularOperacao('porcentagem')"
+                class="bg-accent-purple text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                %
+              </button>
+              <button
+                onclick="calcularOperacao('dividir')"
+                class="bg-accent-orange text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                ÷
+              </button>
+              <button
+                onclick="calcularOperacao('multiplicar')"
+                class="bg-accent-orange text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                ×
+              </button>
+
+              <button
+                onclick="adicionarNumero('7')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                7
+              </button>
+              <button
+                onclick="adicionarNumero('8')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                8
+              </button>
+              <button
+                onclick="adicionarNumero('9')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                9
+              </button>
+              <button
+                onclick="calcularOperacao('subtrair')"
+                class="bg-accent-orange text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                −
+              </button>
+
+              <button
+                onclick="adicionarNumero('4')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                4
+              </button>
+              <button
+                onclick="adicionarNumero('5')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                5
+              </button>
+              <button
+                onclick="adicionarNumero('6')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                6
+              </button>
+              <button
+                onclick="calcularOperacao('somar')"
+                class="bg-accent-orange text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+              >
+                +
+              </button>
+
+              <button
+                onclick="adicionarNumero('1')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                1
+              </button>
+              <button
+                onclick="adicionarNumero('2')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                2
+              </button>
+              <button
+                onclick="adicionarNumero('3')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                3
+              </button>
+              <button
+                onclick="calcularOperacao('igual')"
+                class="bg-accent-green text-white p-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 row-span-2"
+              >
+                =
+              </button>
+
+              <button
+                onclick="adicionarNumero('0')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300 col-span-2"
+              >
+                0
+              </button>
+              <button
+                onclick="adicionarNumero('.')"
+                class="bg-gray-600 text-white p-4 rounded-xl font-semibold hover:bg-gray-700 transition-all duration-300"
+              >
+                .
+              </button>
+            </div>
+
+            <div
+              id="calc-output"
+              class="bg-pastel-blue/30 rounded-lg p-3 text-sm text-gray-700"
+            >
+              <strong>💡 Dica:</strong> Esta calculadora demonstra sobrecarga de
+              métodos e uso do 'this'
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Utilitários -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              🛠️ Classe Utilitários
+            </h2>
+            <p class="text-lg text-gray-600">
+              Métodos estáticos para operações comuns
+            </p>
+          </div>
+
+          <!-- Concept -->
+          <div
+            class="bg-gradient-to-r from-pastel-purple/50 to-pastel-blue/50 rounded-2xl p-6 border border-accent-purple/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-purple rounded-lg flex items-center justify-center text-white mr-3"
+                >💡</span
+              >
+              Métodos Estáticos Utilitários
+            </h3>
+            <p class="text-gray-700">
+              Classes utilitárias contêm apenas métodos estáticos que realizam
+              operações comuns, independentes de estado.
+            </p>
+          </div>
+
+          <!-- Implementation -->
+          <div
+            class="bg-pastel-green/50 rounded-2xl p-6 border border-accent-green/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-green rounded-lg flex items-center justify-center text-white mr-3"
+                >💻</span
+              >
+              Implementação da Classe Utilitários
+            </h3>
+            <div
+              class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto max-h-80 overflow-y-auto"
+            >
+              <div class="leading-relaxed">
+                <span class="text-accent-blue">public class</span>
+                <span class="text-accent-yellow">Utilitarios</span>
+                <span class="text-gray-300">{</span><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Construtor privado - impede
+                  instanciação</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;private</span
+                >
+                <span class="text-accent-yellow">Utilitarios</span
+                ><span class="text-gray-300">() {}</span><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Validações</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public static boolean</span
+                >
+                <span class="text-accent-yellow">isEmailValido</span
+                ><span class="text-gray-300">(String email) {</span><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300"
+                  >email != null && email.contains("@");</span
+                ><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Conversões</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public static double</span
+                >
+                <span class="text-accent-yellow">celsiusParaFahrenheit</span
+                ><span class="text-gray-300">(double celsius) {</span><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">(celsius * 9/5) + 32;</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br /><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;// Formatações</span
+                ><br />
+                <span class="text-accent-blue"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;public static String</span
+                >
+                <span class="text-accent-yellow">formatarCPF</span
+                ><span class="text-gray-300">(String cpf) {</span><br />
+                <span class="text-gray-400"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//
+                  Implementação da formatação</span
+                ><br />
+                <span class="text-accent-pink"
+                  >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return</span
+                >
+                <span class="text-gray-300">cpfFormatado;</span><br />
+                <span class="text-gray-300">&nbsp;&nbsp;&nbsp;&nbsp;}</span
+                ><br />
+                <span class="text-gray-300">}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Utilities -->
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Validation Tools -->
+            <div
+              class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20"
+            >
+              <h3
+                class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-6 h-6 bg-accent-blue rounded-lg flex items-center justify-center text-white text-sm mr-3"
+                  >✓</span
+                >
+                Ferramentas de Validação
+              </h3>
+              <div class="space-y-3">
+                <button
+                  onclick="testarUtilitario('email')"
+                  class="w-full bg-accent-blue text-white p-3 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  📧 Validar Email
+                </button>
+                <button
+                  onclick="testarUtilitario('cpf')"
+                  class="w-full bg-accent-blue text-white p-3 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  🆔 Formatar CPF
+                </button>
+                <button
+                  onclick="testarUtilitario('telefone')"
+                  class="w-full bg-accent-blue text-white p-3 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  📱 Formatar Telefone
+                </button>
+              </div>
+            </div>
+
+            <!-- Conversion Tools -->
+            <div
+              class="bg-pastel-orange/50 rounded-2xl p-6 border border-accent-orange/20"
+            >
+              <h3
+                class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-6 h-6 bg-accent-orange rounded-lg flex items-center justify-center text-white text-sm mr-3"
+                  >🔄</span
+                >
+                Ferramentas de Conversão
+              </h3>
+              <div class="space-y-3">
+                <button
+                  onclick="testarUtilitario('temperatura')"
+                  class="w-full bg-accent-orange text-white p-3 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  🌡️ Converter Temperatura
+                </button>
+                <button
+                  onclick="testarUtilitario('distancia')"
+                  class="w-full bg-accent-orange text-white p-3 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  📏 Converter Distância
+                </button>
+                <button
+                  onclick="testarUtilitario('senha')"
+                  class="w-full bg-accent-orange text-white p-3 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  🔐 Gerar Senha
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output -->
+          <div
+            class="mt-6 bg-gradient-to-r from-pastel-yellow/50 to-pastel-green/50 rounded-2xl p-6 border border-accent-yellow/20"
+          >
+            <h3
+              class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-6 h-6 bg-accent-yellow rounded-lg flex items-center justify-center text-white text-sm mr-3"
+                >📊</span
+              >
+              Resultado dos Testes
+            </h3>
+            <div
+              id="util-output"
+              class="bg-gray-900 rounded-xl p-4 text-gray-100 font-mono text-sm min-h-[100px] flex items-center"
+            >
+              Escolha um utilitário para testar...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Exercícios -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              💪 Exercícios de Aplicação
+            </h2>
+            <p class="text-lg text-gray-600">
+              Pratique seus conhecimentos com exercícios interativos
+            </p>
+          </div>
+
+          <div class="grid gap-8">
+            <!-- Exercise 1 -->
+            <div
+              class="bg-gradient-to-r from-pastel-blue/50 to-pastel-purple/50 rounded-2xl p-6 border border-accent-blue/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                  >1</span
+                >
+                🧑‍💼 Classe Pessoa Avançada
+              </h3>
+              <p class="text-gray-700 mb-4">
+                <strong>Objetivo:</strong> Criar uma classe Pessoa com métodos
+                avançados usando sobrecarga e 'this'
+              </p>
+
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto mb-4"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public class</span>
+                  <span class="text-accent-yellow">Pessoa</span>
+                  <span class="text-gray-300">{</span><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private String nome;</span
+                  ><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private int idade;</span
+                  ><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private double altura, peso;</span
+                  ><br /><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Construtores
+                    sobrecarregados</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Método calcularIMC()</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Método
+                    isMaiorIdade()</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Método toString()
+                    personalizado</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <button
+                  onclick="mostrarSolucao('pessoa')"
+                  class="bg-accent-blue text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  💡 Ver Solução
+                </button>
+              </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div
+              class="bg-gradient-to-r from-pastel-green/50 to-pastel-yellow/50 rounded-2xl p-6 border border-accent-green/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-green rounded-lg flex items-center justify-center text-white mr-3"
+                  >2</span
+                >
+                📊 Sistema de Notas
+              </h3>
+              <p class="text-gray-700 mb-4">
+                <strong>Objetivo:</strong> Sistema para gerenciar notas com
+                métodos estáticos e de instância
+              </p>
+
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto mb-4"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public class</span>
+                  <span class="text-accent-yellow">SistemaNotas</span>
+                  <span class="text-gray-300">{</span><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private String nomeAluno;</span
+                  ><br />
+                  <span class="text-accent-green"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;private double[] notas;</span
+                  ><br /><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Construtor com
+                    validação</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: calcularMedia()</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: getSituacao()</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: static
+                    calcularMediaTurma()</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <button
+                  onclick="mostrarSolucao('notas')"
+                  class="bg-accent-green text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  💡 Ver Solução
+                </button>
+              </div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div
+              class="bg-gradient-to-r from-pastel-orange/50 to-pastel-pink/50 rounded-2xl p-6 border border-accent-orange/20"
+            >
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-8 h-8 bg-accent-orange rounded-lg flex items-center justify-center text-white mr-3"
+                  >3</span
+                >
+                🔄 Conversor de Unidades
+              </h3>
+              <p class="text-gray-700 mb-4">
+                <strong>Objetivo:</strong> Classe utilitária com sobrecarga para
+                diferentes conversões
+              </p>
+
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-sm font-mono text-gray-100 overflow-x-auto mb-4"
+              >
+                <div class="leading-relaxed">
+                  <span class="text-accent-blue">public class</span>
+                  <span class="text-accent-yellow">ConversorUnidades</span>
+                  <span class="text-gray-300">{</span><br /><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Construtor privado</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Conversões de
+                    temperatura</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Conversões de
+                    distância</span
+                  ><br />
+                  <span class="text-gray-400"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Sobrecarga para diferentes
+                    tipos</span
+                  ><br />
+                  <span class="text-gray-300">}</span>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <button
+                  onclick="mostrarSolucao('conversor')"
+                  class="bg-accent-orange text-white px-4 py-2 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  💡 Ver Solução
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Section -->
+          <div
+            class="mt-8 bg-gradient-to-r from-pastel-purple/50 to-pastel-pink/50 rounded-2xl p-6 border border-accent-purple/20"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-purple rounded-lg flex items-center justify-center text-white mr-3"
+                >🎯</span
+              >
+              Quiz Interativo
+            </h3>
+            <p class="text-gray-700 mb-4">
+              Teste seus conhecimentos sobre métodos em Java
+            </p>
+
+            <button
+              onclick="iniciarQuiz()"
+              class="bg-gradient-to-r from-accent-purple to-accent-pink text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 mb-4"
+            >
+              🚀 Iniciar Quiz
+            </button>
+
+            <div
+              id="quiz-output"
+              class="bg-gray-900 rounded-xl p-4 text-gray-100 font-mono text-sm min-h-[100px] items-center"
+            >
+              Clique para começar o quiz sobre métodos...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Material de Apoio -->
+      <div class="slide hidden">
+        <div
+          class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl border border-white/20"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              📖 Material de Apoio
+            </h2>
+            <p class="text-lg text-gray-600">Resumo completo e boas práticas</p>
+          </div>
+
+          <!-- Key Concepts -->
+          <div
+            class="bg-gradient-to-r from-pastel-blue/50 to-pastel-green/50 rounded-2xl p-6 border border-accent-blue/20 mb-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-blue rounded-lg flex items-center justify-center text-white mr-3"
+                >🎯</span
+              >
+              Conceitos Importantes
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-blue rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <div>
+                    <strong>Assinatura do Método:</strong> Nome + tipos de
+                    parâmetros (não inclui tipo de retorno)
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <div>
+                    <strong>Sobrecarga:</strong> Múltiplos métodos com mesmo
+                    nome, parâmetros diferentes
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-purple rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <div>
+                    <strong>Palavra 'this':</strong> Referência ao objeto atual
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-orange rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <div>
+                    <strong>Métodos Estáticos:</strong> Pertencem à classe, não
+                    ao objeto
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div
+            class="bg-white/80 rounded-2xl overflow-hidden shadow-lg border border-white/30 mb-8"
+          >
+            <div
+              class="bg-gradient-to-r from-accent-purple to-accent-blue text-white p-4"
+            >
+              <h3 class="text-lg font-semibold">📋 Resumo Comparativo</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="px-6 py-3 text-left font-semibold text-gray-800">
+                      Aspecto
+                    </th>
+                    <th class="px-6 py-3 text-left font-semibold text-gray-800">
+                      Métodos de Instância
+                    </th>
+                    <th class="px-6 py-3 text-left font-semibold text-gray-800">
+                      Métodos Estáticos
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-gray-100">
+                    <td class="px-6 py-4 font-medium text-gray-800">Acesso</td>
+                    <td
+                      class="px-6 py-4 font-mono text-sm bg-pastel-blue/30 rounded"
+                    >
+                      objeto.metodo()
+                    </td>
+                    <td
+                      class="px-6 py-4 font-mono text-sm bg-pastel-purple/30 rounded"
+                    >
+                      Classe.metodo()
+                    </td>
+                  </tr>
+                  <tr class="border-b border-gray-100">
+                    <td class="px-6 py-4 font-medium text-gray-800">Estado</td>
+                    <td class="px-6 py-4 text-gray-700">
+                      Acessa atributos do objeto
+                    </td>
+                    <td class="px-6 py-4 text-gray-700">
+                      Independente do estado
+                    </td>
+                  </tr>
+                  <tr class="border-b border-gray-100">
+                    <td class="px-6 py-4 font-medium text-gray-800">
+                      Palavra 'this'
+                    </td>
+                    <td class="px-6 py-4 text-green-600">✓ Pode usar 'this'</td>
+                    <td class="px-6 py-4 text-red-600">
+                      ✗ NÃO pode usar 'this'
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-medium text-gray-800">
+                      Uso Típico
+                    </td>
+                    <td class="px-6 py-4 text-gray-700">Operações no objeto</td>
+                    <td class="px-6 py-4 text-gray-700">
+                      Utilitários, constantes
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- When to Use -->
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div
+              class="bg-pastel-green/50 rounded-2xl p-6 border border-accent-green/20"
+            >
+              <h3
+                class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-6 h-6 bg-accent-green rounded-lg flex items-center justify-center text-white text-sm mr-3"
+                  >⚡</span
+                >
+                Quando Usar Métodos Estáticos
+              </h3>
+              <div class="space-y-2">
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Funções utilitárias (Math.sqrt, String.valueOf)
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Constantes e configurações
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Factory methods
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span
+                    class="w-2 h-2 bg-accent-green rounded-full mr-3"
+                  ></span>
+                  Validações independentes
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-pastel-blue/50 rounded-2xl p-6 border border-accent-blue/20"
+            >
+              <h3
+                class="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+              >
+                <span
+                  class="w-6 h-6 bg-accent-blue rounded-lg flex items-center justify-center text-white text-sm mr-3"
+                  >👤</span
+                >
+                Quando Usar Métodos de Instância
+              </h3>
+              <div class="space-y-2">
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-blue rounded-full mr-3"></span>
+                  Operações que dependem do estado do objeto
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-blue rounded-full mr-3"></span>
+                  Getters e Setters
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-blue rounded-full mr-3"></span>
+                  Comportamentos específicos do objeto
+                </div>
+                <div class="flex items-center text-gray-700">
+                  <span class="w-2 h-2 bg-accent-blue rounded-full mr-3"></span>
+                  Modificação de atributos
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Best Practices -->
+          <div
+            class="bg-gradient-to-r from-pastel-yellow/50 to-pastel-orange/50 rounded-2xl p-6 border border-accent-yellow/20"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-4 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-accent-yellow rounded-lg flex items-center justify-center text-white mr-3"
+                >✅</span
+              >
+              Boas Práticas
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-yellow rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <span class="text-gray-700"
+                    >Use métodos estáticos para utilitários independentes</span
+                  >
+                </div>
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-yellow rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <span class="text-gray-700"
+                    >Prefira métodos de instância quando precisar do
+                    estado</span
+                  >
+                </div>
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-yellow rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <span class="text-gray-700"
+                    >Documente sobrecargas claramente</span
+                  >
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-yellow rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <span class="text-gray-700"
+                    >Valide parâmetros em métodos públicos</span
+                  >
+                </div>
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-yellow rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <span class="text-gray-700"
+                    >Use 'this' quando necessário para clareza</span
+                  >
+                </div>
+                <div class="flex items-start">
+                  <span
+                    class="w-2 h-2 bg-accent-yellow rounded-full mt-2 mr-3 flex-shrink-0"
+                  ></span>
+                  <span class="text-gray-700"
+                    >Mantenha métodos pequenos e focados</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Slide Counter -->
+    <div
+      class="fixed bottom-6 right-6 bg-white/80 backdrop-blur-lg rounded-full px-4 py-2 shadow-lg border border-white/20"
+    >
+      <span id="slide-counter" class="text-sm font-medium text-gray-700"
+        >1 / 8</span
+      >
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed bottom-0 left-0 w-full h-1 bg-gray-200">
+      <div
+        id="progress-bar"
+        class="h-full bg-gradient-to-r from-accent-blue to-accent-purple transition-all duration-300"
+        style="width: 12.5%"
+      ></div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
